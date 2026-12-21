@@ -49,3 +49,6 @@ build/
 .DS_Store?
 ._*
 .Trashes
+
+### IDE ###
+.idea/
