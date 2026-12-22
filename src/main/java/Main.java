@@ -29,7 +29,7 @@ public class Main {
                 .sum();
         System.out.println("sum of average scores = " + sum);         // ~30.0 (10 случайных оценок 1..5, среднее ~3.0)
 
-        studentList.stream()
+        studentList.parallelStream()
                 .filter(s -> s.getAverageScore() > 3.0f)
                 .forEach(System.out::println);                        // студенты с оценкой > 3.0 (0..10 строк, случайно)
     }

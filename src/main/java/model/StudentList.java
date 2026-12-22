@@ -77,5 +77,8 @@ public class StudentList implements Iterable<Student> {
         return StreamSupport.stream(spliterator(), false);
     }
 
+    public Stream<Student> parallelStream() {
+        return StreamSupport.stream(spliterator(), true);
+    }
 
 }
