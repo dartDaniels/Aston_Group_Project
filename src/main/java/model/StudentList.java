@@ -3,11 +3,15 @@ package model;
 import java.util.*;
 import java.util.function.Consumer;
 
-public class StudentList<Student> implements Iterable<Student> {
-    private Object[] students = new Object[10];
+public class StudentList implements Iterable<Student> {
+    private Student[] students = new Student[10];
     private int size = 0;
 
     public void add(Student student) {
+        if (student == null) {
+            throw new NullPointerException("Нельзя добавить null в список студентов!");
+        }
+
         if (size == students.length) {
             students = Arrays.copyOf(students, students.length * 2);
         }
@@ -33,19 +37,28 @@ public class StudentList<Student> implements Iterable<Student> {
                 if(!hasNext()) {
                     throw new NoSuchElementException();
                 }
-                return (Student) students[index++];
+                return students[index++];
             }
         };
     }
 
-    @Override
-    public void forEach(Consumer<? super Student> action) {
-        Iterable.super.forEach(action);
+    public Student get(int index) {
+        if(index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException();
+        }
+        return students[index];
     }
 
-    @Override
-    public Spliterator<Student> spliterator() {
-        return Iterable.super.spliterator();
-    }
+    public Student remove(int index) {
+        if(index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException();
+        }
 
+        Student studentRemoved = students[index];
+        System.arraycopy(students, index + 1, students, index, size - index - 1);
+        students[size - 1] = null;
+        size--;
+
+        return studentRemoved;
+    }
 }
