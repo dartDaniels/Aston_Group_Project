@@ -14,7 +14,7 @@ public final class Student {
         if (recordBookNum <= 0)  throw new IllegalArgumentException("Недопустимое значение номера зачетной книжки - " + recordBookNum);
 
         this.groupId = groupId;
-        this.averageScore = averageScore;
+        this.averageScore = Math.round(averageScore * 10f) / 10f;
         this.recordBookNum = recordBookNum;
     }
 
@@ -34,7 +34,7 @@ public final class Student {
     public String toString() {
         return "Студент: " +
                 "группа = " + getGroupId() +
-                ", средний балл = " + getRecordBookNum() +
+                ", средний балл = " + getAverageScore() +
                 ", номер зачетной книжки = " + getRecordBookNum()
                 ;
     }

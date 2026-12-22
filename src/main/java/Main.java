@@ -2,34 +2,35 @@ import model.StudentBuilder;
 import model.Student;
 import model.StudentList;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 public class Main {
     public static void main(String[] args) {
-
         StudentList studentList = new StudentList();
 
-        studentList.add(new StudentBuilder()
-                .setGroupId((short) 13)
-                .setAverageScore(4.2F)
-                .setRecordBookNum(25678)
-                .build());
-        studentList.add(new StudentBuilder()
-                .setGroupId((short) 1)
-                .setAverageScore((float) 1.0)
-                .setRecordBookNum((short) 5)
-                .build());
-        studentList.add(new StudentBuilder()
-                .setGroupId((short) 2)
-                .setAverageScore((float) 5)
-                .setRecordBookNum((short) 2)
-                .build());
-        studentList.add(new StudentBuilder()
-                .setGroupId((short) 3)
-                .setAverageScore((float) 3.5)
-                .setRecordBookNum((short) 3)
-                .build());
+        for (int i = 0; i < 10; i++) {
+            float score = ThreadLocalRandom.current().nextFloat() * 4.0f + 1.0f;
+            studentList.add(new StudentBuilder()
+                    .setGroupId((short) (i + 1))
+                    .setAverageScore(score)
+                    .setRecordBookNum(1000 + i)
+                    .build());
+        }
 
         studentList.forEach(System.out::println);
 
-        System.out.println(studentList.size());
+        System.out.println("size = " + studentList.size());              // 10
+
+        long count = studentList.stream().count();
+        System.out.println("stream count = " + count);                // 10
+
+        double sum = studentList.stream()
+                .mapToDouble(Student::getAverageScore)
+                .sum();
+        System.out.println("sum of average scores = " + sum);         // ~30.0 (10 случайных оценок 1..5, среднее ~3.0)
+
+        studentList.stream()
+                .filter(s -> s.getAverageScore() > 3.0f)
+                .forEach(System.out::println);                        // студенты с оценкой > 3.0 (0..10 строк, случайно)
     }
 }

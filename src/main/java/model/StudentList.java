@@ -1,7 +1,8 @@
 package model;
 
 import java.util.*;
-import java.util.function.Consumer;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 public class StudentList implements Iterable<Student> {
     private Student[] students = new Student[10];
@@ -18,9 +19,7 @@ public class StudentList implements Iterable<Student> {
         students[size++] = student;
     }
 
-    public int size() {
-        return size;
-    }
+    public int size() { return size; }
 
     @Override
     public Iterator<Student> iterator() {
@@ -62,12 +61,21 @@ public class StudentList implements Iterable<Student> {
         return studentRemoved;
     }
 
-    public boolean isEmpty() {
-        return size == 0;
-    }
+    public boolean isEmpty() { return size == 0; }
 
     public void clear() {
         students = new Student[10];
         size = 0;
     }
+
+    @Override
+    public Spliterator<Student> spliterator() {
+        return Arrays.spliterator(students, 0, size);
+    }
+
+    public Stream<Student> stream() {
+        return StreamSupport.stream(spliterator(), false);
+    }
+
+
 }
