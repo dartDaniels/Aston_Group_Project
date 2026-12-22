@@ -1,13 +1,41 @@
 package model;
 
-import java.util.Iterator;
-import java.util.Spliterator;
+import java.util.*;
 import java.util.function.Consumer;
 
 public class StudentList<Student> implements Iterable<Student> {
+    private Object[] students = new Object[10];
+    private int size = 0;
+
+    public void add(Student student) {
+        if (size == students.length) {
+            students = Arrays.copyOf(students, students.length * 2);
+        }
+        students[size++] = student;
+    }
+
+    public int size() {
+        return size;
+    }
+
     @Override
     public Iterator<Student> iterator() {
-        return null;
+        return new Iterator<Student>() {
+            private int index = 0;
+
+            @Override
+            public boolean hasNext() {
+                return index < size;
+            }
+
+            @Override
+            public Student next() {
+                if(!hasNext()) {
+                    throw new NoSuchElementException();
+                }
+                return (Student) students[index++];
+            }
+        };
     }
 
     @Override
@@ -19,4 +47,5 @@ public class StudentList<Student> implements Iterable<Student> {
     public Spliterator<Student> spliterator() {
         return Iterable.super.spliterator();
     }
+
 }
