@@ -9,6 +9,10 @@ public final class Student {
 
 
     public Student(short groupId, float averageScore, int recordBookNum) {
+        if (groupId <= 0) throw new IllegalArgumentException("Недопустимое значение группы - " + groupId);
+        if (averageScore < 1 || averageScore > 5)  throw new IllegalArgumentException("Недопустимое значение средней оценки - " + averageScore);
+        if (recordBookNum <= 0)  throw new IllegalArgumentException("Недопустимое значение номера зачетной книжки - " + recordBookNum);
+
         this.groupId = groupId;
         this.averageScore = averageScore;
         this.recordBookNum = recordBookNum;
@@ -18,20 +22,20 @@ public final class Student {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Student student = (Student) o;
-        return groupId == student.groupId && Float.compare(averageScore, student.averageScore) == 0 && recordBookNum == student.recordBookNum;
+        return getGroupId() == student.getGroupId() && getRecordBookNum() == student.getRecordBookNum();
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(groupId, averageScore, recordBookNum);
+        return Objects.hash(getGroupId(), getRecordBookNum());
     }
 
     @Override
     public String toString() {
         return "Студент: " +
-                "группа = " + groupId +
-                ", средний балл = " + averageScore +
-                ", номер зачетной книжки = " + recordBookNum
+                "группа = " + getGroupId() +
+                ", средний балл = " + getRecordBookNum() +
+                ", номер зачетной книжки = " + getRecordBookNum()
                 ;
     }
 
