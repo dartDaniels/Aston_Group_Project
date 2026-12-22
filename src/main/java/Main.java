@@ -1,6 +1,5 @@
-import model.StudentBuilder;
 import model.Student;
-import model.StudentList;
+import collection.StudentList;
 
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -10,10 +9,10 @@ public class Main {
 
         for (int i = 0; i < 10; i++) {
             float score = ThreadLocalRandom.current().nextFloat() * 4.0f + 1.0f;
-            studentList.add(new StudentBuilder()
-                    .setGroupId((short) (i + 1))
-                    .setAverageScore(score)
-                    .setRecordBookNum(1000 + i)
+            studentList.add( Student.builder()
+                    .groupId((short) (i + 1))
+                    .averageScore(score)
+                    .recordBookNum(1000 + i)
                     .build());
         }
 

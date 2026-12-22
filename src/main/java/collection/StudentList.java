@@ -1,4 +1,6 @@
-package model;
+package collection;
+
+import model.Student;
 
 import java.util.*;
 import java.util.stream.Stream;
