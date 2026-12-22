@@ -34,4 +34,16 @@ public final class Student {
                 ", номер зачетной книжки = " + recordBookNum
                 ;
     }
+
+    public short getGroupId() {
+        return groupId;
+    }
+
+    public float getAverageScore() {
+        return averageScore;
+    }
+
+    public int getRecordBookNum() {
+        return recordBookNum;
+    }
 }
