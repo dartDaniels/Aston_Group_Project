@@ -61,4 +61,13 @@ public class StudentList implements Iterable<Student> {
 
         return studentRemoved;
     }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public void clear() {
+        students = new Student[10];
+        size = 0;
+    }
 }
