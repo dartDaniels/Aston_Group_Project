@@ -9,9 +9,7 @@ public final class Student {
 
 
     private Student(Builder builder) {
-        if (builder.groupId <= 0) throw new IllegalArgumentException("Недопустимое значение группы - " + builder.groupId);
-        if (builder.averageScore < 1 || builder.averageScore > 5)  throw new IllegalArgumentException("Недопустимое значение средней оценки - " + builder.averageScore);
-        if (builder.recordBookNum <= 0)  throw new IllegalArgumentException("Недопустимое значение номера зачетной книжки - " + builder.recordBookNum);
+        checkFields(builder);
 
         this.groupId = builder.groupId;
         this.averageScore = Math.round(builder.averageScore * 10f) / 10f;
@@ -22,12 +20,12 @@ public final class Student {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Student student = (Student) o;
-        return getGroupId() == student.getGroupId() && getRecordBookNum() == student.getRecordBookNum();
+        return recordBookNum == student.recordBookNum;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getGroupId(), getRecordBookNum());
+        return Objects.hashCode(recordBookNum);
     }
 
     @Override
@@ -81,5 +79,12 @@ public final class Student {
         public Student build() {
             return new Student(this);
         }
+
+
+    }
+    private void checkFields(Builder builder) {
+        if (builder.groupId <= 0) throw new IllegalArgumentException("Недопустимое значение группы - " + builder.groupId);
+        if (builder.averageScore < 1 || builder.averageScore > 5)  throw new IllegalArgumentException("Недопустимое значение средней оценки - " + builder.averageScore);
+        if (builder.recordBookNum <= 0)  throw new IllegalArgumentException("Недопустимое значение номера зачетной книжки - " + builder.recordBookNum);
     }
 }

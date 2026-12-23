@@ -3,6 +3,7 @@ package collection;
 import model.Student;
 
 import java.util.*;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
@@ -10,8 +11,10 @@ public class StudentList implements Iterable<Student> {
     private Student[] students = new Student[10];
     private int size = 0;
 
+
     public void add(Student student) {
         checkNull(student);
+        checkDuplicate(student, -1);
 
         if (size == students.length) {
             students = Arrays.copyOf(students, students.length * 2);
@@ -25,7 +28,23 @@ public class StudentList implements Iterable<Student> {
         if (index < 0 || index >= size ) {
             throw new IndexOutOfBoundsException("Set за пределами массива");
         }
+
+        checkDuplicate(student, index);
+
         students[index] = student;
+    }
+
+    /**                                                                                                                                                                                                                            │
+     * Проверяет, что студента ещё нет в списке.
+     * │
+     * @param student      добавляемый/заменяемый студент
+     * @param excludeIndex индекс, который НЕ считается дубликатом
+     *                     (при set — заменяемый элемент; при add — -1, т.к. исключать нечего) │
+     */
+    private void checkDuplicate(Student student, int excludeIndex) {
+        IntStream.range(0, size).filter(i -> i != excludeIndex && student.equals(students[i])).forEach(i -> {
+            throw new IllegalArgumentException("Такой студент уже есть в списке");
+        });
     }
 
     public int size() { return size; }
