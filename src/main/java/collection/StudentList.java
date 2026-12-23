@@ -8,7 +8,9 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 public class StudentList implements Iterable<Student> {
-    private Student[] students = new Student[10];
+    private final static int INCAPACITY = 10;
+
+    private Student[] students = new Student[INCAPACITY];
     private int size = 0;
 
 
