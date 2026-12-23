@@ -11,14 +11,21 @@ public class StudentList implements Iterable<Student> {
     private int size = 0;
 
     public void add(Student student) {
-        if (student == null) {
-            throw new NullPointerException("Нельзя добавить null в список студентов!");
-        }
+        checkNull(student);
 
         if (size == students.length) {
             students = Arrays.copyOf(students, students.length * 2);
         }
         students[size++] = student;
+    }
+
+    public void set(int index, Student student) {
+        checkNull(student);
+
+        if (index < 0 || index >= size ) {
+            throw new IndexOutOfBoundsException("Set за пределами массива");
+        }
+        students[index] = student;
     }
 
     public int size() { return size; }
@@ -45,7 +52,7 @@ public class StudentList implements Iterable<Student> {
 
     public Student get(int index) {
         if(index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException();
+            throw new IndexOutOfBoundsException("Get за пределами массива");
         }
         return students[index];
     }
@@ -83,4 +90,9 @@ public class StudentList implements Iterable<Student> {
         return StreamSupport.stream(spliterator(), true);
     }
 
+    private void checkNull(Student student) {
+        if (student == null) {
+            throw new NullPointerException("Нельзя добавить null в список студентов!");
+        }
+    }
 }
