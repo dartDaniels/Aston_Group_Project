@@ -3,10 +3,12 @@ package model;
 import java.util.Objects;
 
 public final class Student {
+    public static final float MINAVERAGESCORE = 1.0f;
+    public static final float MAXAVERAGESCORE = 5.0f;
+
     private final String groupId;
     private final float averageScore;
     private final int recordBookNum;
-
 
     private Student(Builder builder) {
         checkFields(builder);
@@ -84,7 +86,7 @@ public final class Student {
     }
     private void checkFields(Builder builder) {
         if (builder.groupId.length() < 10) throw new IllegalArgumentException("Недопустимое ИД группы - " + builder.groupId + ". Введите не более 10 символов");
-        if (builder.averageScore < 1 || builder.averageScore > 5)  throw new IllegalArgumentException("Недопустимое значение средней оценки - " + builder.averageScore);
+        if (builder.averageScore < MINAVERAGESCORE || builder.averageScore > MAXAVERAGESCORE)  throw new IllegalArgumentException("Недопустимое значение средней оценки - " + builder.averageScore);
         if (builder.recordBookNum <= 0)  throw new IllegalArgumentException("Недопустимое значение номера зачетной книжки - " + builder.recordBookNum);
     }
 }
