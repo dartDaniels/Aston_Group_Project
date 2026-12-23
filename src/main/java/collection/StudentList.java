@@ -36,7 +36,7 @@ public class StudentList implements Iterable<Student> {
 
     /**                                                                                                                                                                                                                            │
      * Проверяет, что студента ещё нет в списке.
-     * │
+     *
      * @param student      добавляемый/заменяемый студент
      * @param excludeIndex индекс, который НЕ считается дубликатом
      *                     (при set — заменяемый элемент; при add — -1, т.к. исключать нечего) │

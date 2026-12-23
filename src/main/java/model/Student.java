@@ -3,7 +3,7 @@ package model;
 import java.util.Objects;
 
 public final class Student {
-    private final short groupId;
+    private final String groupId;
     private final float averageScore;
     private final int recordBookNum;
 
@@ -37,7 +37,7 @@ public final class Student {
                 ;
     }
 
-    public short getGroupId() {
+    public String getGroupId() {
         return groupId;
     }
 
@@ -54,14 +54,14 @@ public final class Student {
     }
 
     public static final class Builder {
-        private short groupId;
+        private String groupId;
         private float averageScore;
         private int recordBookNum;
 
         public Builder() {
         }
 
-        public Builder groupId(short groupId) {
+        public Builder groupId(String groupId) {
             this.groupId = groupId;
             return this;
         }
@@ -83,7 +83,7 @@ public final class Student {
 
     }
     private void checkFields(Builder builder) {
-        if (builder.groupId <= 0) throw new IllegalArgumentException("Недопустимое значение группы - " + builder.groupId);
+        if (builder.groupId.length() < 10) throw new IllegalArgumentException("Недопустимое ИД группы - " + builder.groupId + ". Введите не более 10 символов");
         if (builder.averageScore < 1 || builder.averageScore > 5)  throw new IllegalArgumentException("Недопустимое значение средней оценки - " + builder.averageScore);
         if (builder.recordBookNum <= 0)  throw new IllegalArgumentException("Недопустимое значение номера зачетной книжки - " + builder.recordBookNum);
     }
