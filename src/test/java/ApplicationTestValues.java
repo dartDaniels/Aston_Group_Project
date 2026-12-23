@@ -1,6 +1,8 @@
 import collection.StudentList;
 import model.Student;
 
+import java.util.Random;
+
 public class ApplicationTestValues {
     public static StudentList getStudentList1() {
         StudentList list = new StudentList();
@@ -36,6 +38,39 @@ public class ApplicationTestValues {
 
             float avgScore = 2.5f + (i % 26) * 0.1f;
             int recordBookNum = 1001 + i;
+
+            list.add(Student.builder()
+                    .groupId(groupId)
+                    .averageScore(avgScore)
+                    .recordBookNum(recordBookNum)
+                    .build());
+        }
+
+        return list;
+    }
+
+    public static StudentList getStudentList3() {
+        StudentList list = new StudentList();
+
+        int totalSize = 2200500;
+        int targetAvgScore = 113;
+        float avgScore;
+
+        for (int i = 0; i < totalSize; i++) {
+            if (i < targetAvgScore) {
+                avgScore = 4.5f;
+            } else {
+                avgScore = 2.5f + (i % 26) * 0.1f;
+                if (avgScore == 4.5f) {
+                    avgScore--;
+                }
+            }
+
+            int recordBookNum = 1001 + i;
+
+            Random rand = new Random();
+
+            short groupId = Short.valueOf(String.valueOf(rand.nextInt(1,4) + "0" + rand.nextInt(0, 9)));
 
             list.add(Student.builder()
                     .groupId(groupId)
