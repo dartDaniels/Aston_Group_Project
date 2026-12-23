@@ -2,8 +2,6 @@ package counting;
 
 import collection.StudentList;
 
-import java.util.concurrent.Callable;
-
 public class CountingByRecordBookNumStrategy implements CountingStrategy{
 
     @Override
