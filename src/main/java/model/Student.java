@@ -85,7 +85,7 @@ public final class Student {
 
     }
     private void checkFields(Builder builder) {
-        if (builder.groupId.length() < 10) throw new IllegalArgumentException("Недопустимое ИД группы - " + builder.groupId + ". Введите не более 10 символов");
+        if (builder.groupId.length() > 10) throw new IllegalArgumentException("Недопустимое ИД группы - " + builder.groupId + ". Введите не более 10 символов");
         if (builder.averageScore < MINAVERAGESCORE || builder.averageScore > MAXAVERAGESCORE)  throw new IllegalArgumentException("Недопустимое значение средней оценки - " + builder.averageScore);
         if (builder.recordBookNum <= 0)  throw new IllegalArgumentException("Недопустимое значение номера зачетной книжки - " + builder.recordBookNum);
     }
