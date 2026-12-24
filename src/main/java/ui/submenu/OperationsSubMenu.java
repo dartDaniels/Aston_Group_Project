@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class OperationsSubMenu {
     private final ResultFileWriter fileWriter;
-    private List<String> lastSearchResult = null;
+    private List<String> lastSearchResult;
 
     public OperationsSubMenu(ResultFileWriter fileWriter) {
         this.fileWriter = fileWriter;

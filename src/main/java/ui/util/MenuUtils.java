@@ -1,6 +1,7 @@
 package ui.util;
 
 import collection.StudentList;
+import model.Student;
 
 import java.util.Scanner;
 
@@ -34,8 +35,9 @@ public class MenuUtils {
     public static void printCollection(StudentList students) {
         if (isEmptyOrNull(students)) return;
 
-        for (int i = 0; i < students.size(); i++) {
-            System.out.println((i + 1) + ". " + students.get(i));
+        int i = 1;
+        for (Student student : students) {
+            System.out.println(i++ + ". " + student);
         }
     }
 }
