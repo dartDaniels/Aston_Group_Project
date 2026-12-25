@@ -3,7 +3,6 @@ package collection;
 import model.Student;
 
 import java.util.*;
-import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
@@ -13,10 +12,14 @@ public class StudentList implements Iterable<Student> {
     private Student[] students = new Student[INCAPACITY];
     private int size = 0;
 
+    private final Set<Integer> recordNums = new HashSet<>();
 
     public void add(Student student) {
         checkNull(student);
-        checkDuplicate(student, -1);
+
+        if (!recordNums.add(student.getRecordBookNum())) {
+            throw new IllegalArgumentException("Такой студент уже есть в списке");
+        }
 
         if (size == students.length) {
             students = Arrays.copyOf(students, students.length * 2);
@@ -26,28 +29,17 @@ public class StudentList implements Iterable<Student> {
 
     public void set(int index, Student student) {
         checkNull(student);
+        checkIndex(index, "set");
 
-        if (index < 0 || index >= size ) {
-            throw new IndexOutOfBoundsException("Set за пределами массива");
+        if (recordNums.contains(student.getRecordBookNum()) &&
+                students[index].getRecordBookNum() != student.getRecordBookNum()) {
+            throw new IllegalArgumentException("Такой студент уже есть в списке");
         }
-
-        checkDuplicate(student, index);
-
+        recordNums.remove(students[index].getRecordBookNum());
+        recordNums.add(student.getRecordBookNum());
         students[index] = student;
     }
 
-    /**                                                                                                                                                                                                                            │
-     * Проверяет, что студента ещё нет в списке.
-     *
-     * @param student      добавляемый/заменяемый студент
-     * @param excludeIndex индекс, который НЕ считается дубликатом
-     *                     (при set — заменяемый элемент; при add — -1, т.к. исключать нечего) │
-     */
-    private void checkDuplicate(Student student, int excludeIndex) {
-        IntStream.range(0, size).filter(i -> i != excludeIndex && student.equals(students[i])).forEach(i -> {
-            throw new IllegalArgumentException("Такой студент уже есть в списке");
-        });
-    }
 
     public int size() { return size; }
 
@@ -72,22 +64,17 @@ public class StudentList implements Iterable<Student> {
     }
 
     public Student get(int index) {
-        if(index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException("Get за пределами массива");
-        }
+        checkIndex(index, "get");
         return students[index];
     }
 
     public Student remove(int index) {
-        if(index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException();
-        }
-
+        checkIndex(index, "remove");
         Student studentRemoved = students[index];
         System.arraycopy(students, index + 1, students, index, size - index - 1);
         students[size - 1] = null;
         size--;
-
+        recordNums.remove(studentRemoved.getRecordBookNum());
         return studentRemoved;
     }
 
@@ -96,6 +83,7 @@ public class StudentList implements Iterable<Student> {
     public void clear() {
         students = new Student[10];
         size = 0;
+        recordNums.clear();
     }
 
     @Override
@@ -116,4 +104,11 @@ public class StudentList implements Iterable<Student> {
             throw new NullPointerException("Нельзя добавить null в список студентов!");
         }
     }
+
+    private void checkIndex(int index, String methName) {
+        if(index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException(methName + " за пределами коллекции.");
+        }
+    }
+
 }
