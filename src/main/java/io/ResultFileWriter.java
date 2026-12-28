@@ -1,5 +1,7 @@
 package io;
 
+import logger.AppLogger;
+
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -36,7 +38,8 @@ public class ResultFileWriter {
 
             out.println("Размер: " + size + "\n");
         } catch (IOException e) {
-            System.err.println("Ошибка работы с файлом: " + e.getMessage());
+            AppLogger.logError("Не удалось записать данные в файл " + FILE_PATH, e);
+            System.err.println("Ошибка: не удалось сохранить данные в файл. Проверьте права доступа.");
         }
     }
 }
