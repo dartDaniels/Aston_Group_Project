@@ -15,20 +15,11 @@ public final class Student {
     private final int recordBookNum;
 
     private Student(Builder builder) {
-        try {
-            if (checkFields(builder)) {
-                this.groupId = builder.groupId;
-                this.averageScore = Math.round(builder.averageScore * 10f) / 10f;
-                this.recordBookNum = builder.recordBookNum;
-            } else {
-                throw new ValidationException(
-                        "студент не создан: ", builder().groupId
-                        + " " + builder().averageScore
-                        + " " + builder().recordBookNum);
-            }
-        } catch (ValidationException e) {
-            AppLogger.logError(e.getMessage(), e);
-        }
+        checkFields(builder);
+
+        this.groupId = builder.groupId;
+        this.averageScore = Math.round(builder.averageScore * 10f) / 10f;
+        this.recordBookNum = builder.recordBookNum;
     }
 
     @Override
@@ -98,17 +89,13 @@ public final class Student {
         }
     }
 
-    private boolean checkFields(Builder builder) {
-        if (validateGroupId(builder.groupId)
-                && validateAvgScore(builder.averageScore)
-                && validateRecordBookNum(builder.recordBookNum)) {
-            return true;
-        } else
-            return false;
-    }
+    private void checkFields(Builder builder) {
+        validateGroupId(builder.groupId);
+        validateAvgScore(builder.averageScore);
+        validateRecordBookNum(builder.recordBookNum);
+        }
 
-    private static boolean validateGroupId(String input) {
-        boolean answer = false;
+    private static void validateGroupId(String input) {
         try {
             if (input == null) {
                 throw new ValidationException("Строка отсутствует (null): ", null);
@@ -130,17 +117,14 @@ public final class Student {
             if (!GROUP_ID_FORMAT.matcher(input).matches()) {
                 throw new ValidationException(
                         "Не соответствует формату «буквы-дефис-цифры»: ", input);
-            } else
-                answer = true;
+            }
 
         } catch (ValidationException e) {
             AppLogger.logError(e.getMessage(), e);
         }
-        return answer;
     }
 
-    private static boolean validateAvgScore(float input) {
-        boolean answer = false;
+    private static void validateAvgScore(float input) {
         try {
             if (Float.isNaN(input)) {
                 throw new ValidationException(
@@ -157,28 +141,23 @@ public final class Student {
             if (input > MAXAVERAGESCORE) {
                 throw new ValidationException(
                         "Средний балл выше максимального: ", Float.toString(input));
-            } else
-                answer = true;
+            }
 
         } catch (ValidationException e) {
             AppLogger.logError(e.getMessage(), e);
         }
-        return answer;
     }
 
-    private static boolean validateRecordBookNum(int input) {
-        boolean answer = false;
+    private static void validateRecordBookNum(int input) {
         try {
             if (input <= 0) {
                 throw new ValidationException(
                         "Значение должно быть строго больше нуля: ", Integer.toString(input));
-            } else
-                answer = true;
+            }
 
         } catch (ValidationException e) {
             AppLogger.logError(e.getMessage(), e);
         }
-        return answer;
     }
 
     private static class ValidationException extends RuntimeException {
