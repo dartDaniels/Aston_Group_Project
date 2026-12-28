@@ -32,8 +32,8 @@ public class StudentService {
     }
 
     public int printStudentCountElement(String element) {
-        if (element == null) {
-            throw new IllegalArgumentException("Элемент не должен быть null");
+        if (element == null || element.equals("")) {
+            throw new IllegalArgumentException("Элемент не должен быть null или пустым");
         }
 
         int studentsSize = studentList.size();
@@ -48,18 +48,20 @@ public class StudentService {
         List<Future<Integer>> futures = new ArrayList<>();
 
         int chunkSize = studentsSize / threadsCount;
+        int remainder = studentsSize % threadsCount;
 
         try {
+            int start = 0;
             for (int i = 0; i < threadsCount; i++) {
-                int start = i * chunkSize;
-                int end = (i == threadsCount - 1) ? studentsSize : start + chunkSize;
+                int currentChunk = chunkSize + (i < remainder ? 1 : 0);
+                int end = start + currentChunk;
 
                 Callable<Integer> task = new StudentCountingCallable(
                         studentList, start, end, element, countingStrategy);
 
                 futures.add(pool.submit(task));
+                start = end;
             }
-
             for (Future<Integer> future : futures) {
                 totalCount += future.get();
             }
