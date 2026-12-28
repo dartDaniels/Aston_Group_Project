@@ -7,12 +7,18 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 public class StudentList implements Iterable<Student> {
-    private Student[] students = new Student[10];
+    private final static int INCAPACITY = 10;
+
+    private Student[] students = new Student[INCAPACITY];
     private int size = 0;
 
+    private final Set<Integer> recordNums = new HashSet<>();
+
     public void add(Student student) {
-        if (student == null) {
-            throw new NullPointerException("Нельзя добавить null в список студентов!");
+        checkNull(student);
+
+        if (!recordNums.add(student.getRecordBookNum())) {
+            throw new IllegalArgumentException("Такой студент уже есть в списке");
         }
 
         if (size == students.length) {
@@ -20,6 +26,20 @@ public class StudentList implements Iterable<Student> {
         }
         students[size++] = student;
     }
+
+    public void set(int index, Student student) {
+        checkNull(student);
+        checkIndex(index, "set");
+
+        if (recordNums.contains(student.getRecordBookNum()) &&
+                students[index].getRecordBookNum() != student.getRecordBookNum()) {
+            throw new IllegalArgumentException("Такой студент уже есть в списке");
+        }
+        recordNums.remove(students[index].getRecordBookNum());
+        recordNums.add(student.getRecordBookNum());
+        students[index] = student;
+    }
+
 
     public int size() { return size; }
 
@@ -44,22 +64,17 @@ public class StudentList implements Iterable<Student> {
     }
 
     public Student get(int index) {
-        if(index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException();
-        }
+        checkIndex(index, "get");
         return students[index];
     }
 
     public Student remove(int index) {
-        if(index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException();
-        }
-
+        checkIndex(index, "remove");
         Student studentRemoved = students[index];
         System.arraycopy(students, index + 1, students, index, size - index - 1);
         students[size - 1] = null;
         size--;
-
+        recordNums.remove(studentRemoved.getRecordBookNum());
         return studentRemoved;
     }
 
@@ -68,6 +83,7 @@ public class StudentList implements Iterable<Student> {
     public void clear() {
         students = new Student[10];
         size = 0;
+        recordNums.clear();
     }
 
     @Override
@@ -81,6 +97,18 @@ public class StudentList implements Iterable<Student> {
 
     public Stream<Student> parallelStream() {
         return StreamSupport.stream(spliterator(), true);
+    }
+
+    private void checkNull(Student student) {
+        if (student == null) {
+            throw new NullPointerException("Нельзя добавить null в список студентов!");
+        }
+    }
+
+    private void checkIndex(int index, String methName) {
+        if(index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException(methName + " за пределами коллекции.");
+        }
     }
 
 }
