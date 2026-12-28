@@ -118,6 +118,20 @@ public class CountingTest {
         Exception exception = assertThrows(IllegalArgumentException.class,
                 () -> studentService.printStudentCountElement(element));
 
-        assertEquals("Элемент не должен быть null", exception.getMessage());
+        assertEquals("Элемент не должен быть null или пустым", exception.getMessage());
+    }
+
+    @Test
+    public void studentServiceEmptyElementTest() {
+        StudentList studentList = ApplicationTestValues.getStudentList1();
+
+        String element = "";
+
+        StudentService studentService = new StudentService(studentList, new CountingByRecordBookNumStrategy());
+
+        Exception exception = assertThrows(IllegalArgumentException.class,
+                () -> studentService.printStudentCountElement(element));
+
+        assertEquals("Элемент не должен быть null или пустым", exception.getMessage());
     }
 }
