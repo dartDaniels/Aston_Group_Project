@@ -1,10 +1,8 @@
-import collection.StudentList;
-import model.Student;
+
+import ui.Menu;
 
 public class Main {
-    private static int passed;
-    private static int failed;
-
     public static void main(String[] args) {
+     new Menu().run();
     }
 }
