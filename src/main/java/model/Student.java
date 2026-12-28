@@ -22,12 +22,12 @@ public final class Student {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Student student = (Student) o;
-        return recordBookNum == student.recordBookNum;
+        return Float.compare(averageScore, student.averageScore) == 0 && recordBookNum == student.recordBookNum && Objects.equals(groupId, student.groupId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(recordBookNum);
+        return Objects.hash(groupId, averageScore, recordBookNum);
     }
 
     @Override

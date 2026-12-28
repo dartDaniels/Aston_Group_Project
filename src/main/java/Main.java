@@ -1,11 +1,10 @@
-import model.Student;
 import collection.StudentList;
-import ui.Menu;
-
-import java.util.concurrent.ThreadLocalRandom;
+import model.Student;
 
 public class Main {
-    public static void main(String[] args) {
+    private static int passed;
+    private static int failed;
 
+    public static void main(String[] args) {
     }
 }
