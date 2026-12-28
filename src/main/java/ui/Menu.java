@@ -36,7 +36,7 @@ public class Menu {
                     if(!newStudentList.isEmpty()) {
                         students = newStudentList;
                     } else {
-                        System.out.println("Предыдущая коллекция сохранена.");
+                        System.out.println("Если была предыдущая коллекция, то мы ее сохранили.");
                     }
                 }
                 case 2 -> printCollectionFromMenu();
