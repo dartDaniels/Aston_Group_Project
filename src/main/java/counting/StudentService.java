@@ -13,7 +13,7 @@ public class StudentService {
     private final StudentList studentList;
 
     public StudentService(StudentList studentList, CountingStrategy countingStrategy) {
-        if (studentList == null) {
+        if (studentList == null || studentList.isEmpty()) {
             throw new IllegalArgumentException("Список студентов не должен быть пустым");
         }
         if (countingStrategy == null) {
@@ -37,11 +37,6 @@ public class StudentService {
         }
 
         int studentsSize = studentList.size();
-        if (studentsSize == 0) {
-            System.out.println("Найдено совпадений: 0");
-            return 0;
-        }
-
         int totalCount = 0;
         int threadsCount = Math.min(Math.max(1, Runtime.getRuntime().availableProcessors() / 2), studentsSize);
         ExecutorService pool = Executors.newFixedThreadPool(threadsCount);
