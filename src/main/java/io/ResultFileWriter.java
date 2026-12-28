@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class ResultFileWriter {
-    private static final Path FILE_PATH = Path.of("results.log");
+    private static final Path FILE_PATH = Path.of("src/main/resources/results.log");
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     public void append(String header, Iterable<?> collection) {
