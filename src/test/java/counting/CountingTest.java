@@ -98,6 +98,16 @@ public class CountingTest {
     }
 
     @Test
+    public void studentServiceEmptyListTest() {
+        StudentList studentList = new StudentList();
+
+        Exception exception = assertThrows(IllegalArgumentException.class,
+                () -> new StudentService(studentList, new CountingByRecordBookNumStrategy()));
+
+        assertEquals("Список студентов не должен быть пустым", exception.getMessage());
+    }
+
+    @Test
     public void studentServiceIllegalCountingStrategyTest() {
         StudentList studentList = ApplicationTestValues.getStudentList1();
 
