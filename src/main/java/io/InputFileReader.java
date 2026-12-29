@@ -87,7 +87,7 @@ private static Optional<RawRecord> parseLine(String line) {
 
     private static Optional<Student> buildStudent(RawRecord raw) {
         try {
-            return Optional.of(new Student.Builder()
+            return Optional.of(Student.builder()
                     .groupId(raw.groupId)
                     .averageScore(raw.avgScore)
                     .recordBookNum(raw.recordBookNum)
