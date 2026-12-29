@@ -23,7 +23,7 @@ public class OperationsSubMenu {
         CountingStrategy strategy = MenuUtils.chooseCountingStrategy(scanner);
 
         System.out.println("Введите искомое значение: ");
-        String element = scanner.nextLine().trim();
+        String element = MenuUtils.readNonEmptyString(scanner, "Введите искомое значение: ");
 
         StudentService service = new StudentService(students, strategy);
         int count = service.printStudentCountElement(element);
@@ -50,5 +50,8 @@ public class OperationsSubMenu {
         if (MenuUtils.isEmptyOrNull(students)) return;
         fileWriter.append("Сохранение коллекции", students);
         System.out.println("Коллекция записана в файл.");
+    }
+    public void resetSearchResult() {
+        lastSearchResult = null;
     }
 }

@@ -38,7 +38,7 @@ public class FillSubMenu {
                     default -> throw new IllegalStateException("Неверный выбор: " + choice);
                 };
 
-                if (result.isEmpty()) {
+                if (result == null || result.isEmpty()) {
                     System.out.println("Внимание: коллекция пуста (возможно, все записи были невалидными).");
                 } else {
                     System.out.println("Успешно загружено элементов: " + result.size());
