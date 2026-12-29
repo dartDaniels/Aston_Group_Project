@@ -1,7 +1,7 @@
 package ui.submenu;
 
 import collection.StudentList;
-import io.GenerateFakeData;
+import io.FakeDataGenerator;
 import io.InputFileReader;
 import io.InputManualData;
 import logger.AppLogger;
@@ -23,7 +23,7 @@ public class FillSubMenu {
 
             if (choice == 0) {
                 System.out.println("Заполнение коллекции отменено.");
-                return new StudentList();
+                return null;
             }
 
             try {
@@ -31,7 +31,7 @@ public class FillSubMenu {
                     case 1 -> InputManualData.getStudentsFromConsole(
                             MenuUtils.readInt(scanner, "Укажите размер коллекции: ", 1, 100)
                     );
-                    case 2 -> GenerateFakeData.getRandomStudents(
+                    case 2 -> FakeDataGenerator.getRandomStudents(
                             MenuUtils.readInt(scanner, "Укажите размер коллекции: ", 1, 100)
                     );
                     case 3 -> InputFileReader.getStudentsFromFile();

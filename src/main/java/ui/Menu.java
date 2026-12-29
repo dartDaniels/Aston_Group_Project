@@ -33,15 +33,13 @@ public class Menu {
             switch (choice) {
                 case 1 -> {
                     StudentList newStudentList = fillSubMenu.fillCollection(scanner);
-                    if(!newStudentList.isEmpty()) {
+                    if(newStudentList != null) {
                         students = newStudentList;
-                    } else {
-                        System.out.println("Если была предыдущая коллекция, то мы ее сохранили.");
                     }
                 }
                 case 2 -> printCollectionFromMenu();
-                case 3 -> sortSubMenu.sortCollection(students, scanner);
-                case 4 -> sortSubMenu.sortEvenOdd(students, scanner);
+                case 3 -> students = sortSubMenu.sortCollection(students, scanner);
+                case 4 -> students = sortSubMenu.sortEvenOdd(students, scanner);
                 case 5 -> operationsSubMenu.saveCollectionToFile(students);
                 case 6 -> operationsSubMenu.countElement(students, scanner);
                 case 7 -> operationsSubMenu.saveSearchResultToFile();
