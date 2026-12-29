@@ -4,7 +4,7 @@ import collection.StudentList;
 
 import java.io.IOException;
 
-public class GenerateFakeData {
+public class FakeDataGenerator {
 
     public static StudentList getRandomStudents(int size) throws IOException {
         StudentList studentList = new StudentList();
