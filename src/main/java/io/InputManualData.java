@@ -10,9 +10,8 @@ import java.util.Scanner;
 
 public class InputManualData {
 
-    public static StudentList getStudentsFromConsole(int size) throws IOException {
+    public static StudentList getStudentsFromConsole(int size, Scanner scanner) throws IOException {
         StudentList studentsList = new StudentList();
-        Scanner scanner = new Scanner(System.in);
 
         for (int i = 0; i < size; i++) {
             System.out.println("\n--- Запись " + (i + 1) + " из " + size + " ---");
