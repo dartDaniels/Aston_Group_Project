@@ -5,11 +5,11 @@ import logger.AppLogger;
 import model.Student;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 public class InputFileReader {
     private static final String WS_CLASS =
@@ -17,34 +17,90 @@ public class InputFileReader {
     private static final Path FILE_PATH = Path.of("src/main/resources/input_file.txt");
 
     public static StudentList getStudentsFromFile() throws IOException {
-        int indx = 0;
-        List<String> inputArray = Files.readAllLines(FILE_PATH, StandardCharsets.UTF_8);
-        StudentList studentList = new StudentList();
+        List<String> lines = Files.readAllLines(FILE_PATH);
 
-        // TODO
-        // сделать заполнение коллекции через стрим
-
-        for (String s : inputArray) {
-            String[] stLine = s.split("; ");
-            String groupId = normalizeGroupId(stLine[0]);
-            float averageScore = parseAvgScore(stLine[1]);
-            int recordBookNum = parseRecordBookNum(stLine[2]);
-
-            studentList.add(Student.builder()
-                    .groupId(groupId)
-                    .averageScore(averageScore)
-                    .recordBookNum(recordBookNum)
-                    .build());
-            indx++;
-        }
-
-        System.out.println("Обработано записей: " + indx);
-        return studentList;
+        // дополнительное задание 3
+        return lines.stream()
+                .map(InputFileReader::parseLine)
+                .flatMap(Optional::stream)
+                .map(InputFileReader::buildStudent)
+                .flatMap(Optional::stream)
+                .collect(
+                        StudentList::new,
+                        (list, student) -> {
+                            try {
+                                list.add(student);
+                            } catch (IllegalArgumentException e) {
+                                AppLogger.logError(e.getMessage(), e);
+                            }
+                        },
+                        (list1, list2) -> {
+                            for (Student s : list2) {
+                                try {
+                                    list1.add(s);
+                                } catch (IllegalArgumentException e) {
+                                    AppLogger.logError(e.getMessage(), e);
+                                }
+                            }
+                        }
+                );
     }
 
-    private static String normalizeGroupId(String input) {
+private static class RawRecord {
+    final String groupId;
+    final float avgScore;
+    final int recordBookNum;
+
+    RawRecord(String groupId, float avgScore, int recordBookNum) {
+        this.groupId = groupId;
+        this.avgScore = avgScore;
+        this.recordBookNum = recordBookNum;
+    }
+}
+
+private static Optional<RawRecord> parseLine(String line) {
+    try {
+        String[] parts = line.split("; ");
+
+        Optional<String> groupId = normalizeGroupId(parts[0]);
+        if (groupId.isEmpty()) {
+            return Optional.empty();
+        }
+
+        Optional<Float> avgScore = parseAvgScore(parts[1]);
+        if (avgScore.isEmpty()) {
+            return Optional.empty();
+        }
+
+        Optional<Integer> recordBookNum = parseRecordBookNum(parts[2]);
+        return recordBookNum.map(integer -> new RawRecord(
+                groupId.get(),
+                avgScore.get(),
+                integer
+        ));
+
+    } catch (ArrayIndexOutOfBoundsException e) {
+        AppLogger.logError("Строка не содержит трёх частей: ", e);
+        return Optional.empty();
+    }
+}
+
+    private static Optional<Student> buildStudent(RawRecord raw) {
+        try {
+            return Optional.of(new Student.Builder()
+                    .groupId(raw.groupId)
+                    .averageScore(raw.avgScore)
+                    .recordBookNum(raw.recordBookNum)
+                    .build());
+        } catch (Exception e) {
+            AppLogger.logError(e.getMessage(), e);
+            return Optional.empty();
+        }
+    }
+
+    private static Optional<String> normalizeGroupId(String input) {
         if (input == null) {
-            return null;
+            return Optional.empty();
         }
 
         String s = input;
@@ -68,7 +124,7 @@ public class InputFileReader {
         s = collapseWhitespace(s);
         s = s.toUpperCase(Locale.ROOT);
 
-        return s;
+        return Optional.of(s);
     }
 
     private static String trimUnicodeWhitespace(String s) {
@@ -81,7 +137,7 @@ public class InputFileReader {
         return s.replaceAll("[" + WS_CLASS + "]+", " ");
     }
 
-    private static float parseAvgScore(String input) {
+    private static Optional<Float> parseAvgScore(String input) {
         try {
             if (input == null) {
                 throw new ValidationException("Строка отсутствует (null): ", null);
@@ -97,15 +153,15 @@ public class InputFileReader {
                 throw new ValidationException("Строка не является числом: ", input);
             }
 
-            return value;
+            return Optional.of(value);
 
         } catch (ValidationException e) {
             AppLogger.logError(e.getMessage(), e);
-            return 0.0f;
+            return Optional.empty();
         }
     }
 
-    private static int parseRecordBookNum(String input) {
+    private static Optional<Integer> parseRecordBookNum(String input) {
         try {
             if (input == null) {
                 throw new ValidationException("Строка отсутствует (null): ", null);
@@ -121,11 +177,11 @@ public class InputFileReader {
                 throw new ValidationException("Строка не является целым числом: ", input);
             }
 
-            return value;
+            return Optional.of(value);
 
         } catch (ValidationException e) {
             AppLogger.logError(e.getMessage(), e);
-            return 0;
+            return Optional.empty();
         }
     }
 
