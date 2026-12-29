@@ -22,9 +22,9 @@ public class FakeDataGenerator {
 
             try {
                 studentsList.add(student);
-            } catch (IllegalArgumentException e) {
+            } catch (Exception e) {
+                i--;
                 AppLogger.logError(e.getMessage(), e);
-                System.out.println("Не удалось добавить запись в коллекцию: " + e.getMessage());
             }
         }
 
@@ -35,21 +35,16 @@ public class FakeDataGenerator {
         Faker faker = new Faker();
         GroupIdGenerator groupIdGenerator = new GroupIdGenerator(faker);
 
-        String groupId = groupIdGenerator.nextGroupId();
-        float avgScore = (float) faker.number().numberBetween(100, 501) / 100;
-        int recordBookNum = faker.number().numberBetween(1, Integer.MAX_VALUE);
+            String groupId = groupIdGenerator.nextGroupId();
+            float avgScore = (float) faker.number()
+                    .numberBetween((int) Student.MINAVERAGESCORE * 100, (int) Student.MAXAVERAGESCORE * 100 + 1) / 100;
+            int recordBookNum = faker.number().numberBetween(1, Integer.MAX_VALUE);
 
-        try {
             return new Student.Builder()
                     .groupId(groupId)
                     .averageScore(avgScore)
                     .recordBookNum(recordBookNum)
                     .build();
-        } catch (Exception e) {
-            AppLogger.logError(e.getMessage(), e);
-            System.out.println("Ошибка создания объекта: " + e.getMessage());
-        }
-        return null;
     }
 
     public static class CustomFakeDataProvider extends Faker {
