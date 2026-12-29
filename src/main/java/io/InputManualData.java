@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class InputManualData {
 
     public static StudentList getStudentsFromConsole(int size) throws IOException {
-        StudentList result = new StudentList();
+        StudentList studentsList = new StudentList();
         Scanner scanner = new Scanner(System.in);
 
         for (int i = 0; i < size; i++) {
@@ -19,14 +19,14 @@ public class InputManualData {
             Student student = readOneStudent(scanner);
 
             try {
-                result.add(student);
+                studentsList.add(student);
             } catch (IllegalArgumentException e) {
                 AppLogger.logError(e.getMessage(), e);
                 System.out.println("Не удалось добавить запись в коллекцию: " + e.getMessage());
             }
         }
 
-        return result;
+        return studentsList;
     }
 
     private static Student readOneStudent(Scanner scanner) {
