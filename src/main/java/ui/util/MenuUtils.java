@@ -40,8 +40,9 @@ public final class MenuUtils {
             if (isEmptyOrNull(students)) {
                 return;
             }
-            for (int i = 0; i < students.size(); i++) {
-                System.out.println((i + 1) + ". " + students.get(i));
+         int index = 1;
+            for (Student student : students) {
+                System.out.println(index++ + ": " + student);
             }
     }
 
@@ -97,5 +98,14 @@ public final class MenuUtils {
         if (strategy instanceof CountingByAvgScoreStrategy) return "средний балл";
         if (strategy instanceof CountingByRecordBookNumStrategy) return "номер зачётной книжки";
         return "неизвестное поле";
+    }
+
+    public static String readNonEmptyString(Scanner scanner, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            if(!input.isEmpty()) return input;
+            System.out.println("Значение не может быть пустым. Повторите ввод.");
+        }
     }
 }

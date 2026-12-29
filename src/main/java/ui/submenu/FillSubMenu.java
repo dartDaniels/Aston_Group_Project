@@ -29,7 +29,7 @@ public class FillSubMenu {
             try {
                 StudentList result = switch (choice) {
                     case 1 -> InputManualData.getStudentsFromConsole(
-                            MenuUtils.readInt(scanner, "Укажите размер коллекции: ", 1, 100)
+                            MenuUtils.readInt(scanner, "Укажите размер коллекции: ", 1, 100), scanner
                     );
                     case 2 -> FakeDataGenerator.getRandomStudents(
                             MenuUtils.readInt(scanner, "Укажите размер коллекции: ", 1, 100)
@@ -38,7 +38,7 @@ public class FillSubMenu {
                     default -> throw new IllegalStateException("Неверный выбор: " + choice);
                 };
 
-                if (result.isEmpty()) {
+                if (result == null || result.isEmpty()) {
                     System.out.println("Внимание: коллекция пуста (возможно, все записи были невалидными).");
                 } else {
                     System.out.println("Успешно загружено элементов: " + result.size());

@@ -35,9 +35,10 @@ public class Menu {
                     StudentList newStudentList = fillSubMenu.fillCollection(scanner);
                     if(newStudentList != null) {
                         students = newStudentList;
+                        operationsSubMenu.resetSearchResult();
                     }
                 }
-                case 2 -> printCollectionFromMenu();
+                case 2 -> MenuUtils.printCollection(students);
                 case 3 -> students = sortSubMenu.sortCollection(students, scanner);
                 case 4 -> students = sortSubMenu.sortEvenOdd(students, scanner);
                 case 5 -> operationsSubMenu.saveCollectionToFile(students);
@@ -58,12 +59,8 @@ public class Menu {
         System.out.println("3. Отсортировать коллекцию");
         System.out.println("4. Сортировка чет/нечет (доп. 1)");
         System.out.println("5. Сохранить коллекцию в файл");
-        System.out.println("6. Многопоточный подсчёт (доп. 4)");
+        System.out.println("6. Многопоточный поиск/подсчет (доп. 4)");
         System.out.println("7. Сохранить результат поиска в файл");
         System.out.println("0. Выход");
-    }
-
-    private void printCollectionFromMenu() {
-        MenuUtils.printCollection(students);
     }
 }
