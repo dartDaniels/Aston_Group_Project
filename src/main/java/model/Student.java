@@ -96,67 +96,52 @@ public final class Student {
         }
 
     private static void validateGroupId(String input) {
-        try {
-            if (input == null) {
-                throw new ValidationException("Строка отсутствует (null): ", null);
-            }
-            if (input.isEmpty()) {
-                throw new ValidationException("Строка пустая: ", input);
-            }
+        if (input == null) {
+            throw new ValidationException("Строка отсутствует (null): ", null);
+        }
+        if (input.isEmpty()) {
+            throw new ValidationException("Строка пустая: ", input);
+        }
 
-            int len = input.length();
-            if (len < 5) {
-                throw new ValidationException(
-                        "Длина меньше 5 символов: ", input);
-            }
-            if (len > 10) {
-                throw new ValidationException(
-                        "Длина больше 10 символов: ", input);
-            }
+        int len = input.length();
+        if (len < 5) {
+            throw new ValidationException(
+                    "Длина меньше 5 символов: ", input);
+        }
+        if (len > 10) {
+            throw new ValidationException(
+                    "Длина больше 10 символов: ", input);
+        }
 
-            if (!GROUP_ID_FORMAT.matcher(input).matches()) {
-                throw new ValidationException(
-                        "Не соответствует формату «буквы-дефис-цифры»: ", input);
-            }
-
-        } catch (ValidationException e) {
-            AppLogger.logError(e.getMessage(), e);
+        if (!GROUP_ID_FORMAT.matcher(input).matches()) {
+            throw new ValidationException(
+                    "Не соответствует формату «буквы-дефис-цифры»: ", input);
         }
     }
 
     private static void validateAvgScore(float input) {
-        try {
-            if (Float.isNaN(input)) {
-                throw new ValidationException(
-                        "Значение не является числом (NaN): ", Float.toString(input));
-            }
-            if (Float.isInfinite(input)) {
-                throw new ValidationException(
-                        "Значение бесконечно (переполнение): ", Float.toString(input));
-            }
-            if (input < MINAVERAGESCORE) {
-                throw new ValidationException(
-                        "Средний балл ниже минимального: ", Float.toString(input));
-            }
-            if (input > MAXAVERAGESCORE) {
-                throw new ValidationException(
-                        "Средний балл выше максимального: ", Float.toString(input));
-            }
-
-        } catch (ValidationException e) {
-            AppLogger.logError(e.getMessage(), e);
+        if (Float.isNaN(input)) {
+            throw new ValidationException(
+                    "Значение не является числом (NaN): ", Float.toString(input));
+        }
+        if (Float.isInfinite(input)) {
+            throw new ValidationException(
+                    "Значение бесконечно (переполнение): ", Float.toString(input));
+        }
+        if (input < MINAVERAGESCORE) {
+            throw new ValidationException(
+                    "Средний балл ниже минимального: ", Float.toString(input));
+        }
+        if (input > MAXAVERAGESCORE) {
+            throw new ValidationException(
+                    "Средний балл выше максимального: ", Float.toString(input));
         }
     }
 
     private static void validateRecordBookNum(int input) {
-        try {
-            if (input <= 0) {
-                throw new ValidationException(
-                        "Значение должно быть строго больше нуля: ", Integer.toString(input));
-            }
-
-        } catch (ValidationException e) {
-            AppLogger.logError(e.getMessage(), e);
+        if (input <= 0) {
+            throw new ValidationException(
+                    "Значение должно быть строго больше нуля: ", Integer.toString(input));
         }
     }
 

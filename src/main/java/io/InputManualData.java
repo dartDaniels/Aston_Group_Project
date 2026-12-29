@@ -10,23 +10,22 @@ import java.util.Scanner;
 
 public class InputManualData {
 
-    public static StudentList getStudentsFromConsole(int size) throws IOException {
-        StudentList result = new StudentList();
-        Scanner scanner = new Scanner(System.in);
+    public static StudentList getStudentsFromConsole(int size, Scanner scanner) throws IOException {
+        StudentList studentsList = new StudentList();
 
         for (int i = 0; i < size; i++) {
             System.out.println("\n--- Запись " + (i + 1) + " из " + size + " ---");
             Student student = readOneStudent(scanner);
 
             try {
-                result.add(student);
+                studentsList.add(student);
             } catch (IllegalArgumentException e) {
                 AppLogger.logError(e.getMessage(), e);
                 System.out.println("Не удалось добавить запись в коллекцию: " + e.getMessage());
             }
         }
 
-        return result;
+        return studentsList;
     }
 
     private static Student readOneStudent(Scanner scanner) {
