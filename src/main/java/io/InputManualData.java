@@ -19,7 +19,8 @@ public class InputManualData {
 
             try {
                 studentsList.add(student);
-            } catch (IllegalArgumentException e) {
+            } catch (Exception e) {
+                i--;
                 AppLogger.logError(e.getMessage(), e);
                 System.out.println("Не удалось добавить запись в коллекцию: " + e.getMessage());
             }
@@ -67,7 +68,7 @@ public class InputManualData {
 
     private static float readAvgScore(Scanner scanner) {
         while (true) {
-            System.out.print("Введите средний балл (диапазон 1.00–5.00, разделитель точка): ");
+            System.out.print("Введите средний балл (диапазон 1.0–5.0, разделитель точка): ");
             String line = scanner.nextLine();
 
             if (line == null) {
@@ -91,7 +92,7 @@ public class InputManualData {
                 continue;
             }
             if (value < 1.00f || value > 5.00f) {
-                System.out.println("Значение должно быть в диапазоне от 1.00 до 5.00.");
+                System.out.println("Значение должно быть в диапазоне от 1.0 до 5.0.");
                 continue;
             }
 
