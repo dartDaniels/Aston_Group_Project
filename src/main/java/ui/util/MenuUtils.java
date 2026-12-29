@@ -1,23 +1,26 @@
 package ui.util;
 
 import collection.StudentList;
+import counting.CountingByAvgScoreStrategy;
+import counting.CountingByGroupIdStrategy;
+import counting.CountingByRecordBookNumStrategy;
+import counting.CountingStrategy;
 import model.Student;
+import sorting.*;
 
 import java.util.Comparator;
 import java.util.Scanner;
 
-public class MenuUtils {
+public final class MenuUtils {
     private MenuUtils() {
     }
 
     public static int readInt(Scanner scanner, String prompt, int min, int max) {
         while (true) {
-            System.out.println(prompt);
+            System.out.print(prompt);
             try {
                 int input = Integer.parseInt(scanner.nextLine().trim());
-                if (input >= min && input <= max) {
-                    return input;
-                }
+                if (input >= min && input <= max) return input;
                 System.out.println("Значение должно быть в диапазоне [" + min + ".." + max + "]");
             } catch (NumberFormatException e) {
                 System.out.println("Ожидается целое число");
@@ -34,84 +37,65 @@ public class MenuUtils {
     }
 
     public static void printCollection(StudentList students) {
-        if (isEmptyOrNull(students)) return;
-
-        int i = 1;
-        for (Student student : students) {
-            System.out.println(i++ + ". " + student);
-        }
-    }
-
-    //заглшка
-    public static class SortStrategy implements Comparator<Student> {
-
-        @Override
-        public int compare(Student s1, Student s2) {
-            if (s1 == s2) return 0;
-            if (s1 == null) return -1;
-            if (s2 == null) return 1;
-
-            int groupCompare = s1.getGroupId().compareTo(s2.getGroupId());
-            if (groupCompare != 0) {
-                return groupCompare;
+            if (isEmptyOrNull(students)) {
+                return;
             }
-            return Integer.compare(s1.getRecordBookNum(), s2.getRecordBookNum());
-        }
+            for (int i = 0; i < students.size(); i++) {
+                System.out.println((i + 1) + ". " + students.get(i));
+            }
     }
 
-    public static SortStrategy chooseSortStrategy(Scanner scanner) {
-        System.out.println(" 1. Пузырьковая");
-        System.out.println(" 2. Быстрая");
-        int c = readInt(scanner, "Выбор алгоритма: ", 1, 2);
+
+    public static SortingStrategy chooseSortStrategy(Scanner scanner) {
+        System.out.println(" 1. Слиянием (MergeSort)");
+//        System.out.println(" 2. Быстрая (QuickSort)");
+//        System.out.println(" 3. Пирамидальная (HeapSort)");
+        int c = readInt(scanner, "Выбор алгоритма: ", 1, 1); //TODO поменять потом на 3
         return switch (c) {
-            case 1 -> new SortStrategy();
-            case 2 -> new SortStrategy();
+            case 1 -> new MergeSort();
+//            case 2 -> new QuickSort();
+//            case 3 -> new HeapSort();
             default -> throw new IllegalStateException();
         };
     }
 
-    public static StudentComparator chooseComparator(Scanner scanner) {
+    public static Comparator<Student> chooseComparator(Scanner scanner) {
         System.out.println(" 1. По номеру группы");
         System.out.println(" 2. По среднему баллу");
         System.out.println(" 3. По номеру зачётной книжки");
         int c = readInt(scanner, "Выбор поля: ", 1, 3);
         return switch (c) {
-            case 1 -> StudentComparator.byGroup();
-            case 2 -> StudentComparator.byGrade();
-            case 3 -> StudentComparator.byRecordBook();
+            case 1 -> new GroupIdComparator();
+            case 2 -> new AverageScoreComparator();
+            case 3 -> new RecordBookNumComparator();
             default -> throw new IllegalStateException();
         };
     }
 
-    //ЗАГЛУШКА TODO
-    public static class StudentComparator implements Comparator<Student> {
-        private final String description;
-        private final Comparator<Student> comparator;
+    public static String describeComparator(Comparator<Student> cmp) {
+        if (cmp instanceof GroupIdComparator) return "номеру группы";
+        if (cmp instanceof AverageScoreComparator) return "среднему баллу";
+        if (cmp instanceof RecordBookNumComparator) return "номеру зачетной книжки";
+        return "неизвестному полю";
+    }
 
-        private StudentComparator(String description, Comparator<Student> comparator) {
-            this.description = description;
-            this.comparator = comparator;
-        }
+    public static CountingStrategy chooseCountingStrategy(Scanner scanner) {
+        System.out.println(" 1. Номер группы (строка, до 10 символов)");
+        System.out.println(" 2. Средний балл");
+        System.out.println(" 3. Номер зачётной книжки");
+        int c = readInt(scanner, "Выбор поля для поиска: ", 1, 3);
+        return switch (c) {
+            case 1 -> new CountingByGroupIdStrategy();
+            case 2 -> new CountingByAvgScoreStrategy();
+            case 3 -> new CountingByRecordBookNumStrategy();
+            default -> throw new IllegalStateException();
+        };
+    }
 
-        public static StudentComparator byGroup() {
-            return new StudentComparator("номеру группы", Comparator.comparing(Student::getGroupId));
-        }
-
-        public static StudentComparator byGrade() {
-            return new StudentComparator("среднему баллу", Comparator.comparingDouble(Student::getAverageScore));
-        }
-
-        public static StudentComparator byRecordBook() {
-            return new StudentComparator("номеру зачётной книжки", Comparator.comparingInt(Student::getRecordBookNum));
-        }
-
-        public String describe() {
-            return description;
-        }
-
-        @Override
-        public int compare(Student s1, Student s2) {
-            return comparator.compare(s1, s2);
-        }
+    public static String describeCountingStrategy(CountingStrategy strategy) {
+        if (strategy instanceof CountingByGroupIdStrategy) return "номер группы";
+        if (strategy instanceof CountingByAvgScoreStrategy) return "средний балл";
+        if (strategy instanceof CountingByRecordBookNumStrategy) return "номер зачётной книжки";
+        return "неизвестное поле";
     }
 }

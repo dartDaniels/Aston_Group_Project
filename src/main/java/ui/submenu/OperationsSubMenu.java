@@ -1,7 +1,8 @@
 package ui.submenu;
 
 import collection.StudentList;
-import counting.*;
+import counting.CountingStrategy;
+import counting.StudentService;
 import io.ResultFileWriter;
 import ui.util.MenuUtils;
 
@@ -18,31 +19,16 @@ public class OperationsSubMenu {
 
     public void countElement(StudentList students, Scanner scanner) {
         if (MenuUtils.isEmptyOrNull(students)) return;
-
-        System.out.println("\n-- Выбор поля для поиска --");
-        System.out.println("1. Номер группы (строка, до 10 символов)");
-        System.out.println("2. Средний балл");
-        System.out.println("3. Номер зачетной книжки");
-        int choice = MenuUtils.readInt(scanner, "Ваш выбор: ", 1, 3);
+        System.out.println("-- Выбор поля для поиска --");
+        CountingStrategy strategy = MenuUtils.chooseCountingStrategy(scanner);
 
         System.out.println("Введите искомое значение: ");
         String element = scanner.nextLine().trim();
 
-        CountingStrategy strategy = switch (choice) {
-            case 1 -> new CountingByGroupIdStrategy();
-            case 2 -> new CountingByAvgScoreStrategy();
-            case 3 -> new CountingByRecordBookNumStrategy();
-            default -> throw new IllegalArgumentException();
-        };
         StudentService service = new StudentService(students, strategy);
         int count = service.printStudentCountElement(element);
 
-        String fieldName = switch (choice) {
-            case 1 -> "номер группы";
-            case 2 -> "средний балл";
-            case 3 -> "номер зачетной книжки";
-            default -> "неизвестное поле";
-        };
+        String fieldName = MenuUtils.describeCountingStrategy(strategy);
 
         lastSearchResult = List.of(
                 "Поле поиска: " + fieldName,

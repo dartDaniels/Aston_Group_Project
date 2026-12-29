@@ -23,7 +23,7 @@ public class FillSubMenu {
 
             if (choice == 0) {
                 System.out.println("Заполнение коллекции отменено.");
-                return new StudentList();
+                return null;
             }
 
             try {
