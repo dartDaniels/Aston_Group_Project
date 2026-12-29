@@ -29,7 +29,7 @@ public class FillSubMenu {
             try {
                 StudentList result = switch (choice) {
                     case 1 -> InputManualData.getStudentsFromConsole(
-                            MenuUtils.readInt(scanner, "Укажите размер коллекции: ", 1, 100)
+                            MenuUtils.readInt(scanner, "Укажите размер коллекции: ", 1, 100), scanner
                     );
                     case 2 -> FakeDataGenerator.getRandomStudents(
                             MenuUtils.readInt(scanner, "Укажите размер коллекции: ", 1, 100)
