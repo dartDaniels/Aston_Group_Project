@@ -12,7 +12,7 @@ public class CountingTest {
     public void countingByGroupIdTest() {
         StudentList studentList = ApplicationTestValues.getStudentList1();
 
-        String needElement = "104";
+        String needElement = "ИБ-104";
 
         StudentService studentService = new StudentService(studentList, new CountingByGroupIdStrategy());
 
@@ -25,7 +25,7 @@ public class CountingTest {
     public void countingByGroupIdWithManyStudentsTest() {
         StudentList studentList = ApplicationTestValues.getStudentList2();
 
-        String needElement = "104";
+        String needElement = "ИЖ-104";
 
         StudentService studentService = new StudentService(studentList, new CountingByGroupIdStrategy());
 

@@ -7,15 +7,16 @@ import static org.junit.Assert.*;
 public class StudentTest {
 
     // Positive tests
+
     @Test
     public void createValidStudentTest() {
         Student student = Student.builder()
-                .groupId("1007")
+                .groupId("ИС-1007")
                 .averageScore(4.5f)
                 .recordBookNum(12345)
                 .build();
 
-        assertEquals("1007", student.getGroupId());
+        assertEquals("ИС-1007", student.getGroupId());
         assertEquals(4.5f, student.getAverageScore(), 0f);
         assertEquals(12345, student.getRecordBookNum());
     }
@@ -23,12 +24,12 @@ public class StudentTest {
     @Test
     public void roundAverageScoreStudentTest() {
         Student student = Student.builder()
-                .groupId("1007")
+                .groupId("ИС-1007")
                 .averageScore(4.4999f)
                 .recordBookNum(12345)
                 .build();
 
-        assertEquals("1007", student.getGroupId());
+        assertEquals("ИС-1007", student.getGroupId());
         assertEquals(4.5f, student.getAverageScore(), 0.001f);
         assertEquals(12345, student.getRecordBookNum());
     }
@@ -36,88 +37,201 @@ public class StudentTest {
     @Test
     public void createStudentWithBoundaryValuesTest() {
         Student minStudent = Student.builder()
-                .groupId("1234567890")
-                .averageScore(1f)
+                .groupId("ИС-21")
+                .averageScore(Student.MINAVERAGESCORE)
                 .recordBookNum(1)
                 .build();
         assertNotNull(minStudent);
 
         Student maxStudent = Student.builder()
-                .groupId("")
-                .averageScore(5f)
+                .groupId("АБВГ-12345")
+                .averageScore(Student.MAXAVERAGESCORE)
                 .recordBookNum(Integer.MAX_VALUE)
                 .build();
         assertNotNull(maxStudent);
     }
 
-    // Negative tests
     @Test
-    public void shouldThrowWhenGroupIdTooLongTest() {
-        Student.Builder builder = Student.builder()
-                .groupId("12345678901")
-                .averageScore(4.0f)
-                .recordBookNum(100);
+    public void beEqualWhenAllFieldsAreSameTest() {
+        Student s1 = Student.builder()
+                .groupId("ИС-104")
+                .averageScore(4.52f)
+                .recordBookNum(777)
+                .build();
 
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, builder::build);
-        assertTrue(ex.getMessage().contains("Недопустимое ИД группы"));
+        Student s2 = Student.builder()
+                .groupId("ИС-104")
+                .averageScore(4.49f)
+                .recordBookNum(777)
+                .build();
+
+        assertEquals(s1, s2);
+        assertEquals(s1.hashCode(), s2.hashCode());
     }
 
     @Test
-    public void shouldThrowWhenGroupIdIsNullTest() {
+    public void notBeEqualWhenRecordBookNumIsSameButOtherFieldsDifferTest() {
+        Student s1 = Student.builder()
+                .groupId("ИС-104")
+                .averageScore(3.2f)
+                .recordBookNum(777)
+                .build();
+
+        Student s2 = Student.builder()
+                .groupId("ИС-105")
+                .averageScore(4.9f)
+                .recordBookNum(777)
+                .build();
+
+        assertNotEquals(s1, s2);
+        assertNotEquals(s1.hashCode(), s2.hashCode());
+    }
+
+    @Test
+    public void formatToStringProperlyTest() {
+        Student student = Student.builder()
+                .groupId("ИС-202")
+                .averageScore(4.3f)
+                .recordBookNum(42)
+                .build();
+
+        assertEquals("Студент: группа = ИС-202, средний балл = 4.3, номер зачётной книжки = 42",
+                student.toString());
+    }
+
+    // Negative tests
+
+    @Test
+    public void throwWhenGroupIdIsNullTest() {
         Student.Builder builder = Student.builder()
                 .groupId(null)
                 .averageScore(4.0f)
                 .recordBookNum(100);
 
-        assertThrows(NullPointerException.class, builder::build);
+        RuntimeException ex = assertThrows(RuntimeException.class, builder::build);
+        assertTrue(ex.getMessage().contains("Строка отсутствует (null)"));
     }
 
     @Test
-    public void shouldThrowWhenAverageScoreOutOfRangeTest() {
+    public void throwWhenGroupIdIsEmptyTest() {
+        Student.Builder builder = Student.builder()
+                .groupId("")
+                .averageScore(4.0f)
+                .recordBookNum(100);
+
+        RuntimeException ex = assertThrows(RuntimeException.class, builder::build);
+        assertTrue(ex.getMessage().contains("Строка пустая"));
+    }
+
+    @Test
+    public void throwWhenGroupIdTooShortTest() {
+        String[] shortGroups = {"А-1", "ИС-1", "1234"};
+
+        for (String group : shortGroups) {
+            Student.Builder builder = Student.builder()
+                    .groupId(group)
+                    .averageScore(4.0f)
+                    .recordBookNum(100);
+
+            RuntimeException ex = assertThrows(
+                    "Ожидалось исключение для группы: " + group,
+                    RuntimeException.class,
+                    builder::build
+            );
+            assertTrue(ex.getMessage().contains("Длина меньше 5 символов"));
+        }
+    }
+
+    @Test
+    public void throwWhenGroupIdTooLongTest() {
+        String[] longGroups = {"12345678901", "АБВГД-12345", "АБВГ-123456"};
+
+        for (String group : longGroups) {
+            Student.Builder builder = Student.builder()
+                    .groupId(group)
+                    .averageScore(4.0f)
+                    .recordBookNum(100);
+
+            RuntimeException ex = assertThrows(
+                    "Ожидалось исключение для группы: " + group,
+                    RuntimeException.class,
+                    builder::build
+            );
+            assertTrue(ex.getMessage().contains("Длина больше 10 символов"));
+        }
+    }
+
+    @Test
+    public void throwWhenGroupIdInvalidFormatTest() {
+        String[] invalidGroups = {"IS-107", "ИС107", "ИС-1А", "А-1234", "АБВГД-12", "АБ-123456", "202M-"};
+
+        for (String group : invalidGroups) {
+            Student.Builder builder = Student.builder()
+                    .groupId(group)
+                    .averageScore(4.0f)
+                    .recordBookNum(100);
+
+            RuntimeException ex = assertThrows(
+                    "Ожидалось исключение для группы: " + group,
+                    RuntimeException.class,
+                    builder::build
+            );
+            assertTrue(ex.getMessage().contains("Не соответствует формату"));
+        }
+    }
+
+    @Test
+    public void throwWhenAverageScoreOutOfRangeTest() {
         float[] invalidScores = {0.99f, 0.0f, -2.5f, 5.01f, 10.0f};
 
-        int i = 0;
         for (float invalidScore : invalidScores) {
             Student.Builder builder = Student.builder()
-                    .groupId("407")
+                    .groupId("ИС-407")
                     .averageScore(invalidScore)
-                    .recordBookNum(100 );
+                    .recordBookNum(100);
 
             assertThrows(
                     "Ожидалось исключение для балла: " + invalidScore,
-                    IllegalArgumentException.class,
+                    RuntimeException.class,
                     builder::build
             );
         }
     }
 
     @Test
-    public void shouldBeEqualWhenRecordBookNumIsSame() {
-        Student s1 = Student.builder()
-                .groupId("104")
-                .averageScore(3.2f)
-                .recordBookNum(777)
-                .build();
+    public void throwWhenAverageScoreIsNaNOrInfiniteTest() {
+        float[] specialScores = {Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY};
 
-        Student s2 = Student.builder()
-                .groupId("105")
-                .averageScore(4.9f)
-                .recordBookNum(777)
-                .build();
+        for (float score : specialScores) {
+            Student.Builder builder = Student.builder()
+                    .groupId("ИС-407")
+                    .averageScore(score)
+                    .recordBookNum(100);
 
-        assertEquals(false, s1.equals(s2));
-        assertEquals(false, s1.hashCode() == s2.hashCode());
+            assertThrows(
+                    "Ожидалось исключение для балла: " + score,
+                    RuntimeException.class,
+                    builder::build
+            );
+        }
     }
 
     @Test
-    public void shouldFormatToStringProperly() {
-        Student student = Student.builder()
-                .groupId("202M")
-                .averageScore(4.3f)
-                .recordBookNum(42)
-                .build();
+    public void throwWhenRecordBookNumNotPositiveTest() {
+        int[] invalidNums = {0, -1, -100, Integer.MIN_VALUE};
 
-        assertEquals("Студент: группа = 202M, средний балл = 4.3, номер зачетной книжки = 42",
-                student.toString());
+        for (int num : invalidNums) {
+            Student.Builder builder = Student.builder()
+                    .groupId("ИС-407")
+                    .averageScore(4.0f)
+                    .recordBookNum(num);
+
+            RuntimeException ex = assertThrows(
+                    "Ожидалось исключение для номера зачётки: " + num,
+                    RuntimeException.class,
+                    builder::build
+            );
+            assertTrue(ex.getMessage().contains("строго больше нуля"));
+        }
     }
 }
