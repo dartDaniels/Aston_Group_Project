@@ -40,7 +40,7 @@ public class Menu {
                 }
                 case 2 -> MenuUtils.printCollection(students);
                 case 3 -> students = sortSubMenu.sortCollection(students, scanner);
-                case 4 -> students = sortSubMenu.sortEvenOdd(students, scanner);
+                case 4 -> students = sortSubMenu.sortEvenOdd(students);
                 case 5 -> operationsSubMenu.saveCollectionToFile(students);
                 case 6 -> operationsSubMenu.countElement(students, scanner);
                 case 7 -> operationsSubMenu.saveSearchResultToFile();
