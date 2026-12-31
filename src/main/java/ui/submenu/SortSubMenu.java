@@ -3,13 +3,14 @@ package ui.submenu;
 import collection.StudentList;
 import logger.AppLogger;
 import model.Student;
+import sorting.EvenElementsSort;
+import sorting.RecordBookNumComparator;
 import sorting.SortContext;
 import sorting.SortingStrategy;
 import ui.util.MenuUtils;
 
 import java.util.Comparator;
 import java.util.Scanner;
-import java.util.function.Function;
 
 public class SortSubMenu {
     private SortContext sortContext;
@@ -28,18 +29,18 @@ public class SortSubMenu {
         return sorted;
     }
 
-    //TODO
-    public StudentList sortEvenOdd(StudentList students, Scanner scanner) {
+    public StudentList sortEvenOdd(StudentList students) {
         if (MenuUtils.isEmptyOrNull(students)) return students;
 
-        SortingStrategy base = MenuUtils.chooseSortStrategy(scanner);
-        Comparator<Student> cmp = MenuUtils.chooseComparator(scanner);
+        SortingStrategy strategy = new EvenElementsSort();
+        Comparator<Student> cmp = new RecordBookNumComparator();
 
-        Function<Student, Integer> extractor = Student::getRecordBookNum;
+        StudentList sorted = runSort(students, strategy, cmp);
 
-        System.out.println("ЗАГЛУШКА Чет/нечет сортировка выполнена");
-
-        return students; //заглушка, тут надо возвращать отсор
+        System.out.println("Четные зачетки отсортированы в натуральном порядке.");
+        System.out.println("Нечетные зачетки остались на исходных позициях.");
+        MenuUtils.printCollection(sorted);
+        return sorted;
     }
 
     private StudentList runSort(StudentList students, SortingStrategy strategy, Comparator<Student> cmp) {
@@ -55,6 +56,7 @@ public class SortSubMenu {
         }
         if (cmp == null) {
             AppLogger.logError("Попытка сортировки: компаратор равен null", null);
+            System.out.println("Ошибка: не выбрано поле для сортировки.");
             return students;
         }
 

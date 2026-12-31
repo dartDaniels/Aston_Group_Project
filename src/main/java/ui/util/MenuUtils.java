@@ -46,16 +46,15 @@ public final class MenuUtils {
             }
     }
 
-
     public static SortingStrategy chooseSortStrategy(Scanner scanner) {
         System.out.println(" 1. Слиянием (MergeSort)");
-//        System.out.println(" 2. Быстрая (QuickSort)");
-//        System.out.println(" 3. Пирамидальная (HeapSort)");
-        int c = readInt(scanner, "Выбор алгоритма: ", 1, 1); //TODO поменять потом на 3
+        System.out.println(" 2. Быстрая (QuickSort)");
+        System.out.println(" 3. Пирамидальная (HeapSort)");
+        int c = readInt(scanner, "Выбор алгоритма: ", 1, 3);
         return switch (c) {
             case 1 -> new MergeSort();
-//            case 2 -> new QuickSort();
-//            case 3 -> new HeapSort();
+            case 2 -> new QuickSort();
+            case 3 -> new HeapSort();
             default -> throw new IllegalStateException();
         };
     }
